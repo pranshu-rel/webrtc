@@ -1,0 +1,34 @@
+###############################################
+# mediamtx.yml - Public View, Secure API
+###############################################
+
+api: yes
+apiAddress: :9997
+
+# --- Authentication ---
+authMethod: internal
+authInternalUsers:
+  # 1. GUEST USER (Allows public viewing without password)
+  - user: any
+    pass: ""              # Empty password
+    permissions:
+      - action: read      # Can view streams
+      - action: playback  # Can play recordings
+
+  # 2. ADMIN USER (Required for API)
+  - user: admin
+    pass: mysecret
+    permissions:
+      - action: api
+      - action: publish
+      - action: read
+      - action: playback
+
+# --- Connectivity ---
+webrtcLocalUDPAddress: :8189
+rtspTransports: [tcp]
+
+logLevel: info
+
+paths:
+  all:
