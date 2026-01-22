@@ -1,0 +1,9 @@
+curl --location '10.25.134.129:9997/v3/config/paths/add/gatecam' \
+--header 'Content-Type: application/json' \
+--header 'Authorization: Basic YWRtaW46bXlzZWNyZXQ=' \
+--data '{
+  "source": "rtsp://10.25.128.249:8554/webcam",
+  "sourceOnDemand": false
+}'
+curl --location '10.25.134.129:9997/v3/paths/list' \
+--header 'Authorization: Basic YWRtaW46bXlzZWNyZXQ='
